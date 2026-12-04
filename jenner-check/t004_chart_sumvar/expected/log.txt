@@ -1,0 +1,10 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          proc chart data=sashelp.cars;
+4          vbar make/discrete sumvar=msrp type=mean;
+5          run;quit;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: PROC CHART data=SASHELP.CARS
+
+NOTE: 100 rows read from dataset 'SASHELP.CARS'.

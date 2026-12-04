@@ -1,0 +1,52 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data report;
+4          input name$ ruleno class$ Final_Marks Full_Marks gender$;
+5          cards;
+13         ;
+14         run;
+NOTE: DATA WORK.REPORT
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set WORK.REPORT has 7 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+15         /*display place lo analysis for numeric to summarise to mean sum max so on, group, order,across is like transpose
+16         ,computed-on the fly calculate*/
+17         /* default for analysis is sum */
+18         proc report data=report;
+19         columns name gender ruleno class final_marks full_marks    ;
+20         define name/display;
+21         define gender/group;
+22         define ruleno/display;
+23         define class/display;/* class lo order use chesthe group radu  */
+24         define final_marks/display;
+25         define full_marks/display;
+26         run;
+NOTE: PROC REPORT data=WORK.REPORT
+
+NOTE: Groups are not created because the usage of name is DISPLAY. To avoid this note, change all GROUP variables to ORDER variables.
+
+NOTE: There were 7 observations read from the data set WORK.REPORT.
+NOTE: PROC REPORT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         /* expected output */
+29         proc report data=report;
+30         col gender final_marks class;
+31         define gender/group;
+32
+33         define class/group;
+34         define final_marks/analysis mean;
+35         run;
+NOTE: PROC REPORT data=WORK.REPORT
+
+
+NOTE: There were 7 observations read from the data set WORK.REPORT.
+NOTE: PROC REPORT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

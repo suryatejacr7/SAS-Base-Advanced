@@ -1,0 +1,22 @@
+                                                   The Jenner System                18:30 Friday, December 4, 2026     1
+
+                                                                      Final_Mar  Full_Mark
+                             name      gender       ruleno  class            ks          s
+                             varsh     f               123  B               800       1000
+                             mahesh                    231  C               612       1000
+                             sush                      151  A               451       1000
+                             suryaTej  m               114  B               670       1000
+                             Krish                     202  A               820       1000
+                             Jai                       143  C               685       1000
+                             ravi                      512  B               600       1000
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     2
+
+                                                       Final_Mar
+                                             gender           ks  class
+                                             f               451  A       
+                                                             800  B       
+                                                             612  C       
+                                             m               820  A       
+                                                             635  B       
+                                                             685  C

@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_merge_join",
+  "source_file": "Codes/Internshala codes/merging joins.sas",
+  "source_blob_sha": "2615b88013e35186b863efc24525eac9997134fc",
+  "source_commit": "2d5bee4be5342c55ef90a8d7d456287ff020a8eb",
+  "notes": "Author's script unmodified (self-contained inline data); autoexec caps input rows."
+}

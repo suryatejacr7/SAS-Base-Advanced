@@ -1,0 +1,24 @@
+                                                   The Jenner System                18:30 Friday, December 4, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               area    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               ALW            1       12.50             1        12.50
+                               BACH           2       25.00             3        37.50
+                               BEG            1       12.50             4        50.00
+                               HYD            3       37.50             7        87.50
+                               LH             1       12.50             8       100.00
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                                age    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                 13           1       12.50             1        12.50
+                                 23           3       37.50             4        50.00
+                                 24           3       37.50             7        87.50
+                                 26           1       12.50             8       100.00

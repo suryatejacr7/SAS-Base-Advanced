@@ -1,0 +1,508 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data a;
+4          input name$ gender$ age ;
+5          cards;
+11         ;
+12         run;
+NOTE: DATA WORK.A
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.A has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13
+14         data b;
+15         input name$ age residence$;
+16         cards;
+23         ;
+24         run;
+NOTE: DATA WORK.B
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.B has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         /*Pre-sorting. So, that merge can take the values */
+27         proc sort data=a;
+28         by name;
+29         run;
+NOTE: PROC SORT data=WORK.A
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+30         proc sort data=b;
+31         by name;
+32         run;
+NOTE: PROC SORT data=WORK.B
+
+NOTE: There were 6 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+33
+34         /*merging a b by variable name
+35         if no by statement then sas automatically takes the common variable and merges.
+36         second dataset variable values will be overided if changes are made in it.
+37         i.e. if surya age ni 24 to 23 chesnam in b so it considered b var values only.:D*/
+38
+39         data mergec;
+40         merge a b;
+41         by name;
+42         proc print;
+NOTE: DATA WORK.MERGEC
+
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: There were 6 observations read from the data set WORK.B.
+NOTE: The data set WORK.MERGEC has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+43         run;
+NOTE: PROC PRINT data=WORK.MERGEC
+
+
+NOTE: There were 7 observations read from the data set WORK.MERGEC.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45
+46         /*Merging data using Joins*/
+47
+48         data classa;
+49         input name$ gender$ age;
+50         cards;
+56         ;
+57         run;
+NOTE: DATA WORK.CLASSA
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58         title "A";
+59         proc print data=classa; run;
+NOTE: PROC PRINT data=WORK.CLASSA
+
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+60         data classb;
+61         input name$ age residence$;
+62         cards;
+69         ;
+70         run;
+NOTE: DATA WORK.CLASSB
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+71         title "B";
+72         proc print data=classb; run;
+NOTE: PROC PRINT data=WORK.CLASSB
+
+
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+73         /*merging using inner join
+74         and is used for inner which tells sas to get common data from both a & b*/
+75
+76         proc sort data=classa;
+77         by name;run;
+NOTE: PROC SORT data=WORK.CLASSA
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+78         proc sort data=classb;
+79         by name;run;
+NOTE: PROC SORT data=WORK.CLASSB
+
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+80
+81         Title "inner";
+82         data inner;
+83         merge classa(in=a) classb(in=b);
+84         by name;
+85         if a and b;
+86         proc print;
+NOTE: DATA WORK.INNER
+
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.INNER has 4 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+87         run;
+NOTE: PROC PRINT data=WORK.INNER
+
+
+NOTE: There were 4 observations read from the data set WORK.INNER.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+88
+89         /*Full Join*/
+90
+91         data classa;
+92         input name$ gender$ age;
+93         cards;
+99         ;
+100        run;
+NOTE: DATA WORK.CLASSA
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        data classb;
+103        input name$ age residence$;
+104        cards;
+111        ;
+112        run;
+NOTE: DATA WORK.CLASSB
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+113
+114        proc sort data=classa;
+115        by name ;run;
+NOTE: PROC SORT data=WORK.CLASSA
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+116        proc sort data=classb;
+117        by name;run;
+NOTE: PROC SORT data=WORK.CLASSB
+
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+118
+119        title "Full";
+120        data fulljoin;
+121        merge classa(in=a) classb(in=b);
+122        by name ;
+123        if a or b;
+124        proc print;
+NOTE: DATA WORK.FULLJOIN
+
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.FULLJOIN has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+125        run;
+NOTE: PROC PRINT data=WORK.FULLJOIN
+
+
+NOTE: There were 7 observations read from the data set WORK.FULLJOIN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126
+127
+128        /*Left join */
+129
+130        data classa;
+131        input name$ gender$ age;
+132        cards;
+138        ;
+139        run;
+NOTE: DATA WORK.CLASSA
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+140
+141        data classb;
+142        input name$ age residence$;
+143        cards;
+150        ;
+151        run;
+NOTE: DATA WORK.CLASSB
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+152
+153        proc sort data=classa;
+154        by name ;run;
+NOTE: PROC SORT data=WORK.CLASSA
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+155        proc sort data=classb;
+156        by name;run;
+NOTE: PROC SORT data=WORK.CLASSB
+
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+157
+158        title "left";
+159        data leftjoin;
+160        merge classa(in=a) classb(in=b);
+161        by name ;
+162        if a ;
+163        proc print;
+NOTE: DATA WORK.LEFTJOIN
+
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.LEFTJOIN has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+164        run;
+NOTE: PROC PRINT data=WORK.LEFTJOIN
+
+
+NOTE: There were 5 observations read from the data set WORK.LEFTJOIN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+165
+166        /* Right Join */
+167
+168
+169        data classa;
+170        input name$ gender$ age;
+171        cards;
+177        ;
+178        run;
+NOTE: DATA WORK.CLASSA
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+179
+180        data classb;
+181        input name$ age residence$;
+182        cards;
+189        ;
+190        run;
+NOTE: DATA WORK.CLASSB
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+191
+192        proc sort data=classa;
+193        by name ;run;
+NOTE: PROC SORT data=WORK.CLASSA
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+194        proc sort data=classb;
+195        by name;run;
+NOTE: PROC SORT data=WORK.CLASSB
+
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+196
+197        title "right";
+198        data rightjoin;
+199        merge classa(in=a) classb(in=b);
+200        by name ;
+201        if  b;
+202        proc print;
+NOTE: DATA WORK.RIGHTJOIN
+
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.RIGHTJOIN has 6 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+203        run;
+NOTE: PROC PRINT data=WORK.RIGHTJOIN
+
+
+NOTE: There were 6 observations read from the data set WORK.RIGHTJOIN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+204
+205        /* Far Left and Far Right*/
+206
+207        data classa;
+208        input name$ gender$ age;
+209        cards;
+215        ;
+216        run;
+NOTE: DATA WORK.CLASSA
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+217
+218        data classb;
+219        input name$ age residence$;
+220        cards;
+227        ;
+228        run;
+NOTE: DATA WORK.CLASSB
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+229        proc sort data=classa;
+230        by name ;run;
+NOTE: PROC SORT data=WORK.CLASSA
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+231        proc sort data=classb;
+232        by name;run;
+NOTE: PROC SORT data=WORK.CLASSB
+
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+233
+234        title"farleft";
+235        data farleft;
+236        merge classa(in=a) classb(in=b);
+237        by name ;
+238        if  a and not b;
+239        proc print;
+NOTE: DATA WORK.FARLEFT
+
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.FARLEFT has 1 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+240        run;
+NOTE: PROC PRINT data=WORK.FARLEFT
+
+
+NOTE: There were 1 observations read from the data set WORK.FARLEFT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+241
+242        data classa;
+243        input name$ gender$ age;
+244        cards;
+250        ;
+251        run;
+NOTE: DATA WORK.CLASSA
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+252
+253        data classb;
+254        input name$ age residence$;
+255        cards;
+262        ;
+263        run;
+NOTE: DATA WORK.CLASSB
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+264
+265        proc sort data=classa;
+266        by name ;run;
+NOTE: PROC SORT data=WORK.CLASSA
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: The data set WORK.CLASSA has 5 observations and 3 variables.
+NOTE: PROC SORT statement used.
+267        proc sort data=classb;
+268        by name;run;
+NOTE: PROC SORT data=WORK.CLASSB
+
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.CLASSB has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+269
+270        Title "Farright";
+271        data farright;
+272        merge classa(in=a) classb(in=b);
+273        by name ;
+274        if  b and not a;
+275        proc print;
+NOTE: DATA WORK.FARRIGHT
+
+
+NOTE: There were 5 observations read from the data set WORK.CLASSA.
+NOTE: There were 6 observations read from the data set WORK.CLASSB.
+NOTE: The data set WORK.FARRIGHT has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+276        run;
+NOTE: PROC PRINT data=WORK.FARRIGHT
+
+
+NOTE: There were 2 observations read from the data set WORK.FARRIGHT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

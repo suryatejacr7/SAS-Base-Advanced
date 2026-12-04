@@ -1,0 +1,78 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data forChart;
+4          input name$ gender$ age weight;
+5          cards;
+11         ;
+12         run;
+NOTE: DATA WORK.FORCHART
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.FORCHART has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13
+14         proc chart data=forChart;
+15         vbar gender;
+16         hbar gender;
+17         pie gender;
+18         run;
+NOTE: PROC CHART data=WORK.FORCHART
+
+NOTE: 5 rows read from dataset 'WORK.FORCHART'.
+19
+20         proc plot data=forchart;
+21         plot age * weight;
+22         run;
+23
+24         /* Here we need to use discrete as the values are numeric
+25         with no discrete sas thinks num variable is a continuous no*/
+26         proc chart data=forChart;
+NOTE: PROC PLOT data=WORK.FORCHART
+
+NOTE: PROC PLOT produced 1 plot(s) from 5 observations.
+27         vbar age/discrete;
+28         hbar age/discrete;
+29         run;
+NOTE: PROC CHART data=WORK.FORCHART
+
+NOTE: 5 rows read from dataset 'WORK.FORCHART'.
+30
+31
+32         data class;
+33         input name$ gender$ courseno Subject$ age;
+34         cards;
+44         ;
+45         run;
+NOTE: DATA WORK.CLASS
+
+NOTE: Processing inline DATALINES (9 lines)
+
+NOTE: The data set WORK.CLASS has 9 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46
+47         proc chart data=class;
+48         /*
+49         Here, subject is base, grouped courseno so that particular no ppl whose subject is same
+50         will represent in chart, Subgrp emo * place la gender peti, chart chupistad. 2F in science
+51         as 2Female present from no 232 and 1m. summaryvariable is just for y-axis instead of freq
+52         mean is avg of age. just so we need to kknow, default type is sum*/
+53         vbar courseno/discrete group=subject subgroup=gender sumvar=age type=mean;
+54         run;
+NOTE: PROC CHART data=WORK.CLASS
+
+NOTE: 9 rows read from dataset 'WORK.CLASS'.
+55
+56         /* similarly, hbar can be done */
+57         proc plot data=class;
+58         plot age*courseno ="=";
+59         run;
+60
+NOTE: PROC PLOT data=WORK.CLASS
+
+NOTE: PROC PLOT produced 1 plot(s) from 9 observations.

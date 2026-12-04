@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_means",
+  "source_file": "Codes/Internshala codes/proc means.sas",
+  "source_blob_sha": "b2fc973e124551209c0c1404d028d2a0396ef400",
+  "source_commit": "2d5bee4be5342c55ef90a8d7d456287ff020a8eb",
+  "notes": "Author's script unmodified (self-contained inline data); autoexec caps input rows."
+}

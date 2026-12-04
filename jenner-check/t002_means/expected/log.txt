@@ -1,0 +1,55 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data class;
+4          input name$ gender$ age weight area$;
+5          cards;
+14         ;
+15
+NOTE: DATA WORK.CLASS
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set WORK.CLASS has 8 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16         proc means data=sashelp.class maxdec=2  nonobs;
+17         var weight;
+18         class weight;
+19         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+20
+21         proc means data=class;
+22         var age;
+23         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+24
+25         proc format;
+26             value $drivetrain_fmt
+27         	"All" = "All-wheel Drive (AWD)"
+28         	"Front" = "Front-wheel Drive (FWD)"
+29         	"Rear" = "Rear-wheel Drive (RWD)";
+30         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT $drivetrain_fmt defined (3 ranges).
+31
+32         proc means data=sashelp.cars;
+33             class drivetrain;
+34             var invoice;
+35             format drivetrain $drivetrain_fmt.;
+36         run;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+37
+38         /* Proc Univariate for additional statistical reports */
+39
+40         proc univariate data=class;
+41         var age;
+42         run;
+NOTE: PROC UNIVARIATE
+43

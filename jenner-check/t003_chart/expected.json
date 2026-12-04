@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-04T18:30:10.696190Z",
+  "_captured_run_id": "r_71a4ed19ee7946f0b1b11785155a69af",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FORCHART has 5 observations and 4 variables.",
+    "NOTE: PROC PLOT produced 1 plot(s) from 5 observations.",
+    "NOTE: The data set WORK.CLASS has 9 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

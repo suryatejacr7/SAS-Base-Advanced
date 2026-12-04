@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_chart_sumvar",
+  "source_file": "Codes/Internshala codes/mod 4.3.2.sas",
+  "source_blob_sha": "4335a8853cb7e338a50904a568b4f23b7abc2a02",
+  "source_commit": "2d5bee4be5342c55ef90a8d7d456287ff020a8eb",
+  "notes": "Author's script unmodified (self-contained inline data); autoexec caps input rows."
+}

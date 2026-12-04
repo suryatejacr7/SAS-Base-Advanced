@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_freq",
+  "source_file": "Codes/Internshala codes/proc freq.sas",
+  "source_blob_sha": "04fb95d5cf7173b9a5ca0185050af839d4b3f02a",
+  "source_commit": "2d5bee4be5342c55ef90a8d7d456287ff020a8eb",
+  "notes": "Author's script unmodified (self-contained inline data); autoexec caps input rows."
+}

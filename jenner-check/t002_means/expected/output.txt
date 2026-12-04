@@ -1,0 +1,139 @@
+                                                   The Jenner System                18:30 Friday, December 4, 2026     1
+
+                                                  The MEANS Procedure
+
+                                      Analysis Variable : Weight Weight in pounds
+
+                 Weight in pounds     N            Mean         Std Dev         Minimum         Maximum
+                 --------------------------------------------------------------------------------------
+                               58     1           58.00             .             58.00           58.00
+
+                             62.5     1           62.50             .             62.50           62.50
+
+                               72     1           72.00             .             72.00           72.00
+
+                               75     1           75.00             .             75.00           75.00
+
+                               78     1           78.00             .             78.00           78.00
+
+                               85     1           85.00             .             85.00           85.00
+
+                               88     1           88.00             .             88.00           88.00
+
+                               92     1           92.00             .             92.00           92.00
+
+                               93     1           93.00             .             93.00           93.00
+
+                               95     1           95.00             .             95.00           95.00
+
+                             97.5     1           97.50             .             97.50           97.50
+
+                              100     1          100.00             .            100.00          100.00
+
+                              105     1          105.00             .            105.00          105.00
+
+                              108     1          108.00             .            108.00          108.00
+
+                              115     1          115.00             .            115.00          115.00
+
+                              120     1          120.00             .            120.00          120.00
+
+                              128     1          128.00             .            128.00          128.00
+
+                              130     1          130.00             .            130.00          130.00
+
+                              145     1          145.00             .            145.00          145.00
+                 --------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : age
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           8      22.5000000       3.9641248      13.0000000      26.0000000
+                           -----------------------------------------------------------------
+
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     3
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : Invoice Invoice price
+
+                                     N
+        Drive train type           Obs      N             Mean         Std Dev          Minimum          Maximum
+        --------------------------------------------------------------------------------------------------------
+        All-wheel Drive (AWD)       21     21    29183.4285714    7947.7175313    18189.0000000    48219.0000000
+
+        Front-wheel Drive (FWD)     54     54    23823.5555556    3949.3470283    17472.0000000    37086.0000000
+
+        Rear-wheel Drive (RWD)      25     25    29932.2000000    9705.5214526    17806.0000000    51187.0000000
+        --------------------------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  age
+
+                                                        Moments
+
+                            N                           8    Sum Weights                  8
+                            Mean                     22.5    Sum Observations           180
+                            Std Deviation      3.96412484    Variance            15.7142857
+                            Skewness           -2.4584126    Kurtosis            6.63854545
+                            Uncorrected SS           4160    Corrected SS               110
+                            Coeff Variation    17.6183326    Std Error Mean      1.40152978
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     22.50000     Std Deviation            3.96412
+                                 Median   23.50000     Variance                15.71429
+                                 Mode     23.00000     Range                   13.00000
+                                                       Interquartile Range      1.00000
+
+     Note: The mode displayed is the smallest of 2 modes with a count of 3.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  16.05389    Pr > |t|    <.0001
+                                    Sign           M         4    Pr >= |M|   0.0078
+                                    Signed Rank    S        18    Pr >= |S|   0.0078
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max        26.0
+                                                99%             26.0
+                                                95%             26.0
+                                                90%             26.0
+                                                75% Q3          24.0
+                                                50% Median      23.5
+                                                25% Q1          23.0
+                                                10%             13.0
+                                                5%              13.0
+                                                1%              13.0
+                                                0% Min          13.0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                               13         7        23         8
+                                               23         8        24         1
+                                               23         6        24         2
+                                               23         4        24         5
+                                               24         5        26         3
+

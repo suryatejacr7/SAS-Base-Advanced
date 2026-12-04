@@ -1,0 +1,224 @@
+                                                   The Jenner System                18:30 Friday, December 4, 2026     1
+
+
+Freq of gender
+
+       3 +******        
+         |******        
+         |******        
+         |******        
+         |******        
+       2 +******  ******
+         |******  ******
+         |******  ******
+         |******  ******
+         |******  ******
+       1 +******  ******
+         |******  ******
+         |******  ******
+         |******  ******
+         |******  ******
+         |              
+         +--------------+
+           Male   Female
+              gender
+
+
+Freq of gender
+
+gender                                                  Freq        Cum.     Percent        Cum.
+                                                                    Freq                 Percent
+  Male  ****************************************           3           3       60.00       60.00
+Female  ***************************                        2           5       40.00      100.00
+
+
+Pie chart of gender
+
+          gender        Freq   Percent  Slice
+----------------  ----------  --------  ------------------------------
+            Male           3     60.0%  ##################
+          Female           2     40.0%  ************
+
+
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     2
+
+         Plot of age*weight.  Legend: A = 1 obs, B = 2 obs, etc.         
+
+25 +                                                                     
+   |                               A                             A       
+   |                 A                                                  A
+   |                                                                     
+   |                                                                     
+20 +                                                                     
+   |                                                                     
+   |                                                                     
+   |                                                                     
+   |                                                                     
+15 +                                                                     
+   |                                                                     
+   |                                                                     
+   |                                                                     
+   |                                                                     
+10 +                                                                     
+   |                                                                     
+   |                                                                     
+   |A                                                                    
+   |                                                                     
+ 5 +                                                                     
+   ++----------------+----------------+----------------+----------------+
+    50               55               60               65               70
+                                    weight
+
+
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     3
+
+
+Freq of age
+
+       2 +*****  *****       
+         |*****  *****       
+         |*****  *****       
+         |*****  *****       
+     1.5 +*****  *****       
+         |*****  *****       
+         |*****  *****       
+       1 +*****  *****  *****
+         |*****  *****  *****
+         |*****  *****  *****
+         |*****  *****  *****
+     0.5 +*****  *****  *****
+         |*****  *****  *****
+         |*****  *****  *****
+         |*****  *****  *****
+         |                   
+         +-------------------+
+           24     23      7  
+                  age
+
+
+Freq of age
+
+age                                                  Freq        Cum.     Percent        Cum.
+                                                                 Freq                 Percent
+ 24  ****************************************           2           2       40.00       40.00
+ 23  ****************************************           2           4       40.00       80.00
+  7  ********************                               1           5       20.00      100.00
+
+
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     4
+
+
+Mean of courseno by Subject
+
+--------------------------------- Subject=Math ---------------------------------
+         |       MMMMM       
+         |       MMMMM  MMMMM
+   30.00 +       MMMMM  MMMMM
+         |       MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+   20.00 +MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+   10.00 +MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+         |MMMMM  MMMMM  MMMMM
+         |                   
+         +-------------------+
+           707    512    212 
+               courseno
+
+Symbol gender
+
+   M   M
+
+
+--------------------------------- Subject=Science ---------------------------------
+         |            
+         |       BBBBB
+   30.00 +       BBBBB
+         |       BBBBB
+         |       BBBBB
+         |       BBBBB
+   20.00 +AAAAA  BBBBB
+         |AAAAA  BBBBB
+         |AAAAA  BBBBB
+         |AAAAA  BBBBB
+         |AAAAA  BBBBB
+   10.00 +AAAAA  BBBBB
+         |AAAAA  BBBBB
+         |AAAAA  BBBBB
+         |AAAAA  BBBBB
+         |            
+         +------------+
+           232    623 
+            courseno
+
+Symbol gender      Symbol gender      Symbol gender
+
+   A   F              B   M              C   f
+
+
+--------------------------------- Subject=Social ---------------------------------
+         |       FFFFF
+         |       FFFFF
+   30.00 +       FFFFF
+         |       FFFFF
+         |FFFFF  FFFFF
+         |FFFFF  FFFFF
+   20.00 +FFFFF  FFFFF
+         |FFFFF  FFFFF
+         |FFFFF  FFFFF
+         |FFFFF  FFFFF
+         |FFFFF  FFFFF
+   10.00 +FFFFF  FFFFF
+         |FFFFF  FFFFF
+         |FFFFF  FFFFF
+         |FFFFF  FFFFF
+         |            
+         +------------+
+           455    444 
+            courseno
+
+Symbol gender
+
+   F   F
+
+
+
+                                                   The Jenner System                18:30 Friday, December 4, 2026     5
+
+              Plot of age*courseno.  Symbol used is '='.               
+
+35 +                                                                   
+   |                           =      =                                
+   | =                                                                 
+   |                                               =                   
+30 +                                                                   
+   |                                                                   
+   |                                                                   
+   |                                                                   
+25 +                                                                   
+   |    =                       =                           =          
+   |                                                                   
+   |    =                                                              
+20 +                                                                   
+   |                                                                   
+   |                                                                   
+   |                                                                   
+15 +                                                                   
+   |                                                                   
+   |    =                                                              
+   |                                                                   
+10 +                                                                   
+   ++----------+----------+----------+----------+----------+----------+
+    200        300        400        500        600        700        800
+                                  courseno
+
+
